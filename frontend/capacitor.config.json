@@ -1,0 +1,9 @@
+{
+  "appId": "com.smartspend.app",
+  "appName": "SmartSpend AI",
+  "webDir": "dist",
+  "backgroundColor": "#0b1020",
+  "server": { "androidScheme": "https", "cleartext": true },
+  "ios": { "contentInset": "always", "backgroundColor": "#0b1020" },
+  "android": { "backgroundColor": "#0b1020", "allowMixedContent": true }
+}

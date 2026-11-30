@@ -1,0 +1,375 @@
+{
+  "generatedAt": "2026-10-27T03:34:38.371Z",
+  "seedExamples": 1170,
+  "metrics": {
+    "holdout": {
+      "n": 72,
+      "accuracy": 0.7916666666666666,
+      "macroF1": 0.7908423123335404,
+      "perClass": [
+        {
+          "label": "Food",
+          "precision": 0.8333333333333334,
+          "recall": 0.625,
+          "f1": 0.7142857142857143,
+          "support": 8
+        },
+        {
+          "label": "Shopping",
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "f1": 0.7999999999999999,
+          "support": 8
+        },
+        {
+          "label": "Transport",
+          "precision": 0.8,
+          "recall": 1,
+          "f1": 0.888888888888889,
+          "support": 8
+        },
+        {
+          "label": "Entertainment",
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "support": 8
+        },
+        {
+          "label": "Bills",
+          "precision": 0.6363636363636364,
+          "recall": 0.875,
+          "f1": 0.7368421052631579,
+          "support": 8
+        },
+        {
+          "label": "Healthcare",
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        },
+        {
+          "label": "Education",
+          "precision": 1,
+          "recall": 0.625,
+          "f1": 0.7692307692307693,
+          "support": 8
+        },
+        {
+          "label": "Travel",
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 8
+        },
+        {
+          "label": "Other",
+          "precision": 0.7142857142857143,
+          "recall": 0.625,
+          "f1": 0.6666666666666666,
+          "support": 8
+        }
+      ],
+      "labels": [
+        "Food",
+        "Shopping",
+        "Transport",
+        "Entertainment",
+        "Bills",
+        "Healthcare",
+        "Education",
+        "Travel",
+        "Other"
+      ],
+      "confusion": [
+        [
+          5,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          6,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "meanConfidenceWhenCorrect": 0.8303891552413,
+      "meanConfidenceWhenWrong": 0.5476255155386464
+    },
+    "crossValidation": {
+      "n": 1170,
+      "accuracy": 0.9897435897435898,
+      "macroF1": 0.9897266327696528,
+      "perClass": [
+        {
+          "label": "Food",
+          "precision": 0.9922480620155039,
+          "recall": 0.9846153846153847,
+          "f1": 0.9884169884169884,
+          "support": 130
+        },
+        {
+          "label": "Shopping",
+          "precision": 0.984375,
+          "recall": 0.9692307692307692,
+          "f1": 0.9767441860465116,
+          "support": 130
+        },
+        {
+          "label": "Transport",
+          "precision": 0.9848484848484849,
+          "recall": 1,
+          "f1": 0.9923664122137404,
+          "support": 130
+        },
+        {
+          "label": "Entertainment",
+          "precision": 0.9848484848484849,
+          "recall": 1,
+          "f1": 0.9923664122137404,
+          "support": 130
+        },
+        {
+          "label": "Bills",
+          "precision": 0.9848484848484849,
+          "recall": 1,
+          "f1": 0.9923664122137404,
+          "support": 130
+        },
+        {
+          "label": "Healthcare",
+          "precision": 1,
+          "recall": 0.9923076923076923,
+          "f1": 0.9961389961389961,
+          "support": 130
+        },
+        {
+          "label": "Education",
+          "precision": 1,
+          "recall": 0.9769230769230769,
+          "f1": 0.9883268482490272,
+          "support": 130
+        },
+        {
+          "label": "Travel",
+          "precision": 0.9847328244274809,
+          "recall": 0.9923076923076923,
+          "f1": 0.9885057471264368,
+          "support": 130
+        },
+        {
+          "label": "Other",
+          "precision": 0.9923076923076923,
+          "recall": 0.9923076923076923,
+          "f1": 0.9923076923076923,
+          "support": 130
+        }
+      ],
+      "labels": [
+        "Food",
+        "Shopping",
+        "Transport",
+        "Entertainment",
+        "Bills",
+        "Healthcare",
+        "Education",
+        "Travel",
+        "Other"
+      ],
+      "confusion": [
+        [
+          128,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          126,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          130,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          130,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          130,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          129,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          129,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          129
+        ]
+      ],
+      "meanConfidenceWhenCorrect": 0.9446119126097526,
+      "meanConfidenceWhenWrong": 0.43231755567854474
+    }
+  },
+  "note": "The seed training data is SYNTHETIC (generated from merchant and phrase lists). Scores on it, and on the small hand-written hold-out set, show that the pipeline works; they do NOT prove accuracy on real bank transactions. Accuracy on real data must be measured with your own labeled transactions."
+}

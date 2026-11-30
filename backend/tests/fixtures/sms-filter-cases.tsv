@@ -1,0 +1,24 @@
+expect	sender	body
+expense	VM-HDFCBK	Rs.450.00 debited from A/c XX1234 on 26-10-26 to VPA zomato@okaxis. UPI Ref No 629801234567. If not done by you, call 1800-000-000. Never share OTP, PIN or CVV with anyone.
+expense	AX-ICICIB	Dear Customer, INR 1,200.00 spent on ICICI Card XX4321 at AMAZON on 26-Oct-26. Do not share your OTP or CVV with anyone.
+expense	VM-HDFCBK	Rs 300 debited from A/c XX1234 to CAFE COFFEE DAY. Never share your verification code with anyone.
+income	AX-SBIINB	Salary of INR 35,000.00 credited to your A/c XX9876. Ref No SAL2610000123. Do not share OTP with anyone.
+expense	VM-HDFCBK	Rs.5,000.00 transferred from A/c XX1234 to Rahul on 26-10-26. UPI Ref No 629801234500.
+expense	VM-HDFCBK	Rs.2,000.00 has been transferred to Priya via IMPS. Ref 4123456789.
+income	AX-SBIINB	Rs.12,000.00 transferred to your A/c XX9876 from ABC Pvt Ltd via NEFT. Ref No NEFT1234567890.
+income	AX-SBIINB	INR 7,500.00 transferred from Rahul Sharma to A/c XX9876 on 26-10-26. UPI Ref No 629801239999.
+expense	VM-HDFCBK	Sent Rs.250.00 From HDFC Bank A/c *1234 To Rahul On 26/10/26 Ref 629801234999
+expense	AX-ICICIB	Rs 999 purchase at Croma on card XX4321. Never share OTP.
+income	AX-SBIINB	Rs.1,500.00 deposited in A/c XX9876 on 26-10-26. Ref No DEP2610000456.
+refund	AX-ICICIB	Refund of Rs 499 from Amazon has been credited to your card XX4321. Ref No RFD2610000789.
+reject	VM-HDFCBK	123456 is your OTP for payment of Rs 450 at AMAZON. Do not share it with anyone.
+reject	VM-HDFCBK	OTP for txn of Rs 1,200.00 at FLIPKART is 482913. Valid for 10 mins.
+reject	AX-ICICIB	Your OTP for Rs 450.00 at Swiggy on card ending 1234 is 123456.
+reject	VM-HDFCBK	Use verification code 4821 to confirm your transfer of Rs 5000.
+reject	VM-HDFCBK	Your one time password for transfer of Rs 2,000 is 774411. Do not share.
+reject	VM-HDFCBK	Dear Customer, 482913 is the OTP for your transaction of Rs 1,200 at AMAZON.
+reject	VM-HDFCBK	To authorize payment of Rs 450, enter the OTP sent to your registered mobile.
+reject	AX-PROMO	Flat 50% off today only. Use code SAVE50.
+reject	AX-PROMO	Hurry! Rs 500 cashback offer ends soon.
+reject	VM-HDFCBK	Your account has been credited. Thank you for banking with us.
+reject	VM-HDFCBK	To complete your purchase of Rs 450 enter the OTP sent to your registered mobile.
