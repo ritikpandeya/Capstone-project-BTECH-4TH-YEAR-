@@ -2,6 +2,9 @@
 // Inside a Capacitor app, "localhost" is the phone itself, so the server address can be overridden at runtime
 // (Settings → Server connection). The override is stored on this device only.
 const KEY = 'smartspend_api_url';
+const TOKEN_KEY = 'smartspend_auth_token';
+export const getAuthToken = () => { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
+export const clearAuthToken = () => { try { sessionStorage.removeItem(TOKEN_KEY); } catch {} };
 const stored = (() => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } })();
 export let BASE = stored || import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 export const defaultBase = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
@@ -10,18 +13,22 @@ export function setApiBase(url) {
   BASE = url || defaultBase;
 }
 
-async function request(path, { method = 'GET', body } = {}) {
+async function request(path, { method = 'GET', body, auth = true } = {}) {
   let res;
   try {
     res = await fetch(BASE + path, {
       method,
-      headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+      headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(auth && getAuthToken() ? { Authorization: `Bearer ${getAuthToken()}` } : {}) },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
     throw new Error(`Cannot reach the backend at ${BASE}. Start it with "npm run dev" in the backend folder.`);
   }
   const data = await res.json().catch(() => null);
+  if (res.status === 401 && auth) {
+    clearAuthToken();
+    window.dispatchEvent(new Event('smartspend:unauthorized'));
+  }
   if (!res.ok) {
     const err = new Error(data?.error || `Request failed (${res.status})`);
     err.details = data?.details;
@@ -39,6 +46,13 @@ export const qs = (o = {}) => {
 };
 
 export const api = {
+  auth: {
+    login: async (username, password) => {
+      const result = await request('/auth/login', { method: 'POST', body: { username, password }, auth: false });
+      sessionStorage.setItem(TOKEN_KEY, result.token);
+      return result;
+    },
+  },
   health: () => request('/health'),
   meta: () => request('/transactions/meta'),
   dashboard: (params) => request('/dashboard/summary' + qs(params)),
@@ -100,11 +114,27 @@ export const api = {
   },
 };
 
-// Triggers a browser download of a backend URL (the backend sends Content-Disposition: attachment)
-export function download(url) {
+// Authenticated browser download (the backend sends Content-Disposition: attachment)
+export async function download(url) {
+  const headers = getAuthToken() ? { Authorization: `Bearer ${getAuthToken()}` } : {};
+  const response = await fetch(url, { headers });
+  if (response.status === 401) {
+    clearAuthToken();
+    window.dispatchEvent(new Event('smartspend:unauthorized'));
+    throw new Error('Please log in again.');
+  }
+  if (!response.ok) throw new Error('Download failed.');
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
+  a.href = objectUrl;
+  a.download = '';
   document.body.appendChild(a);
   a.click();
   a.remove();
+  URL.revokeObjectURL(objectUrl);
 }
+
+
+
+

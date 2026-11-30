@@ -4,21 +4,52 @@ import assert from 'node:assert/strict';
 process.env.DB_PATH = ':memory:';
 process.env.NODE_ENV = 'test';
 process.env.AUTO_SEED = 'false';
+process.env.AUTH_USERNAME = 'testuser';
+process.env.AUTH_PASSWORD = 'TestPassword123!';
+process.env.AUTH_TOKEN_SECRET = 'test-secret-key-for-automated-tests-123456';
+
 const { startServer } = await import('../server.js');
 const { currentMonth } = await import('../utils/dates.js');
 
-let server, base;
+let server, base, authToken;
+
 before(async () => {
   server = startServer(0);
   await new Promise((r) => server.once('listening', r));
   base = `http://127.0.0.1:${server.address().port}/api`;
+
+  const login = await fetch(`${base}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username: 'testuser',
+      password: 'TestPassword123!'
+    })
+  });
+
+  const data = await login.json();
+  assert.equal(login.status, 200);
+  authToken = data.token;
 });
+
 after(() => server.close());
 
 const call = async (method, path, body) => {
-  const res = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-  return { status: res.status, body: await res.json().catch(() => null) };
+  const res = await fetch(base + path, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authToken}`
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  return {
+    status: res.status,
+    body: await res.json().catch(() => null)
+  };
 };
+
 const M = currentMonth();
 const tx = (o = {}) => ({ type: 'expense', amount: 500, description: 'Lunch', merchant: 'Cafe', category: 'Food', paymentMethod: 'UPI', date: `${M}-05`, ...o });
 

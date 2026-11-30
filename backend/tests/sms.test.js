@@ -4,16 +4,52 @@ import assert from 'node:assert/strict';
 process.env.DB_PATH = ':memory:';
 process.env.NODE_ENV = 'test';
 process.env.AUTO_SEED = 'false';
+process.env.AUTH_USERNAME = 'testuser';
+process.env.AUTH_PASSWORD = 'TestPassword123!';
+process.env.AUTH_TOKEN_SECRET = 'test-secret-key-for-automated-tests-123456';
+
 const { startServer } = await import('../server.js');
 
-let server, base, token;
-before(async () => { server = startServer(0); await new Promise((r) => server.once('listening', r)); base = `http://127.0.0.1:${server.address().port}/api`; });
+let server, base, token, appToken;
+
+before(async () => {
+  server = startServer(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://127.0.0.1:${server.address().port}/api`;
+
+  const login = await fetch(`${base}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username: 'testuser',
+      password: 'TestPassword123!'
+    })
+  });
+
+  const data = await login.json();
+  assert.equal(login.status, 200);
+  appToken = data.token;
+});
+
 after(() => server.close());
 
 const call = async (method, path, body, headers = {}) => {
-  const r = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json', ...headers }, body: body ? JSON.stringify(body) : undefined });
-  return { status: r.status, body: await r.json().catch(() => null) };
+  const r = await fetch(base + path, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${appToken}`,
+      ...headers
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  return {
+    status: r.status,
+    body: await r.json().catch(() => null)
+  };
 };
+
 const auth = () => ({ Authorization: 'Bearer ' + token });
 const now = Date.now();
 const DEBIT = { id: 1, sender: 'VM-HDFCBK', receivedAt: now - 5000, body: 'Rs.450.00 debited from A/c XX1234 on 26-10-26 to VPA zomato@okaxis. UPI Ref No 629801234567.' };
